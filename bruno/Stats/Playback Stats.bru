@@ -1,0 +1,15 @@
+meta {
+  name: Tidal Playback Stats
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/stats/playback/tidal
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{bearerToken}}
+}

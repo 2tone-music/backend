@@ -1,0 +1,15 @@
+meta {
+  name: Get Track
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/catalog/tracks/{{trackId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{bearerToken}}
+}

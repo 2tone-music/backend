@@ -1,0 +1,26 @@
+meta {
+  name: Create Track Lease
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/playback/{{playbackProvider}}/tracks/{{trackId}}/lease
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{bearerToken}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "manifestType": "HLS",
+    "formats": ["HEAACV1", "AACLC", "FLAC", "FLAC_HIRES", "EAC3_JOC"],
+    "uriScheme": "HTTPS",
+    "usage": "PLAYBACK",
+    "adaptive": true
+  }
+}

@@ -1,0 +1,15 @@
+meta {
+  name: Get Album
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/catalog/albums/{{albumId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{bearerToken}}
+}

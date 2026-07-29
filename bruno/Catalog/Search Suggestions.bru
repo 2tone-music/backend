@@ -1,0 +1,20 @@
+meta {
+  name: Search Suggestions
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/catalog/search/suggestions?q=morgen bin ich reich 102boys&explicit=true
+  body: none
+  auth: bearer
+}
+
+params:query {
+  q: morgen bin ich reich 102boys
+  explicit: true
+}
+
+auth:bearer {
+  token: {{bearerToken}}
+}

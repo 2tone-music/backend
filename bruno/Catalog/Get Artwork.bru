@@ -1,0 +1,15 @@
+meta {
+  name: Get Artwork
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/catalog/artworks/{{artworkId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{bearerToken}}
+}

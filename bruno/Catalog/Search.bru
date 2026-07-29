@@ -1,0 +1,21 @@
+meta {
+  name: Search
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/catalog/search?q="daft punk"&explicit=true&limit=10
+  body: none
+  auth: bearer
+}
+
+params:query {
+  q: "daft punk"
+  explicit: true
+  limit: 10
+}
+
+auth:bearer {
+  token: {{bearerToken}}
+}

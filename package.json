@@ -1,0 +1,41 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "bun test",
+    "dev": "bun run --watch src/index.ts",
+    "dev:api": "bun run --watch src/index.ts",
+    "dev:bot": "bun run --watch src/bot/index.ts",
+    "start:api": "bun run src/index.ts",
+    "start:bot": "bun run src/bot/index.ts",
+    "openapi:write": "bun run scripts/write-openapi.ts",
+    "ws-protocol:write": "bun run scripts/write-ws-protocol.ts",
+    "db:generate": "bunx drizzle-kit generate --dialect postgresql --schema ./src/db/schema.ts --out ./src/db/migrations",
+    "migrate": "bun run src/db/migrate.ts",
+    "backfill:liked-album-covers": "bun run scripts/backfill-liked-album-covers.ts",
+    "backfill:tidal-links": "bun run scripts/backfill-tidal-links.ts",
+    "backfill:canonical-media": "bun run scripts/backfill-canonical-media.ts",
+    "backfill:canonical-artwork": "bun run scripts/backfill-canonical-artwork.ts",
+    "analyze:exportify": "bun run scripts/analyze-exportify-import.ts"
+  },
+  "dependencies": {
+    "@elysiajs/cors": "^1.4.1",
+    "@elysiajs/cron": "^1.4.1",
+    "@elysiajs/openapi": "^1.4.14",
+    "@elysiajs/server-timing": "^1.4.0",
+    "discord.js": "^14.22.1",
+    "drizzle-orm": "^0.45.2",
+    "elysia": "^1.4.28",
+    "exact-mirror": "0.2.7",
+    "postgres": "^3.4.7"
+  },
+  "overrides": {
+    "exact-mirror": "0.2.7"
+  },
+  "devDependencies": {
+    "bun-types": "latest",
+    "drizzle-kit": "^0.31.10",
+    "json-schema-to-typescript": "^15.0.4"
+  },
+  "module": "src/index.js"
+}

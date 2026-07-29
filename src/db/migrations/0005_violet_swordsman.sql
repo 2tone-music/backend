@@ -1,0 +1,1 @@
+ALTER TABLE "users" ADD COLUMN "scrobble_each_repeat" boolean DEFAULT false NOT NULL;

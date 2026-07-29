@@ -1,0 +1,26 @@
+meta {
+  name: Create Invite
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/auth/invites
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{bearerToken}}
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "expiresInDays": 7,
+    "note": "Created from Bruno"
+  }
+}

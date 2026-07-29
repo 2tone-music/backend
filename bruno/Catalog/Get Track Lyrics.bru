@@ -1,0 +1,15 @@
+meta {
+  name: Get Track Lyrics
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/catalog/tracks/{{trackId}}/lyrics
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{bearerToken}}
+}

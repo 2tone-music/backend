@@ -1,0 +1,22 @@
+meta {
+  name: Redeem Invite
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/auth/redeem
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "inviteCode": "{{inviteCode}}",
+    "username": "{{username}}"
+  }
+}

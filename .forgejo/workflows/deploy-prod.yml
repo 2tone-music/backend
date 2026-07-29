@@ -1,0 +1,16 @@
+name: deploy-prod
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: vps
+    steps:
+      - name: Deploy prod backend
+        run: |
+          cd /srv/2tone/prod/backend
+          git pull --ff-only
+          bun install --frozen-lockfile
+          pm2 reload 2tone-api-prod
+          pm2 reload 2tone-bot-prod

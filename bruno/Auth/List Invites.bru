@@ -1,0 +1,15 @@
+meta {
+  name: List Invites
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/auth/invites
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{bearerToken}}
+}

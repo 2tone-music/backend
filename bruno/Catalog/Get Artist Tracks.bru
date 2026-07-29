@@ -1,0 +1,15 @@
+meta {
+  name: Get Artist Tracks
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/catalog/artists/{{artistId}}/tracks
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{bearerToken}}
+}
